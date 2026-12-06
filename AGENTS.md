@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application rules
+- Keep demo restaurants and dishes in a browser-safe typed data module; this allows future persistence without coupling presentation to storage.
+- Use model-viewer loaded dynamically after mount for real GLB rendering and native AR; never substitute a static image for AR.
+- Store GLB and optional USDZ URLs and physical scale on each dish; unknown measurements must be labeled rather than presented as calibrated.
+- Keep restaurant selection on / and menus on /r/$slug, with validated restaurant search redirects; QR codes encode the same canonical menu URL.

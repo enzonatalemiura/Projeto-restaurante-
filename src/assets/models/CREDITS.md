@@ -1,0 +1,2 @@
+# Modelo de demonstração
+Avocado — Microsoft (2017), CC0-1.0, https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Avocado . Licença verificada em metadata.json. Modelo escalado em 2× para aproximadamente 12,6 cm; representa o ingrediente, não a porção montada.
