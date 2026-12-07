@@ -1,0 +1,950 @@
+[
+  {
+    "id": "1452",
+    "name": "Agassiz"
+  },
+  {
+    "id": "435",
+    "name": "Airport"
+  },
+  {
+    "id": "1252",
+    "name": "Alpine Place"
+  },
+  {
+    "id": "555",
+    "name": "Amber Trails"
+  },
+  {
+    "id": "1164",
+    "name": "Archwood"
+  },
+  {
+    "id": "1474",
+    "name": "Armstrong Point"
+  },
+  {
+    "id": "1791",
+    "name": "Assiniboia Downs"
+  },
+  {
+    "id": "1542",
+    "name": "Assiniboine Park"
+  },
+  {
+    "id": "1430",
+    "name": "Beaumont"
+  },
+  {
+    "id": "1584",
+    "name": "Betsworth"
+  },
+  {
+    "id": "1556",
+    "name": "Birchwood"
+  },
+  {
+    "id": "225",
+    "name": "Booth"
+  },
+  {
+    "id": "1725",
+    "name": "Bridgwater Centre"
+  },
+  {
+    "id": "1690",
+    "name": "Bridgwater Forest"
+  },
+  {
+    "id": "1723",
+    "name": "Bridgwater Lakes"
+  },
+  {
+    "id": "1722",
+    "name": "Bridgwater Trails"
+  },
+  {
+    "id": "116",
+    "name": "Broadway-Assiniboine"
+  },
+  {
+    "id": "57",
+    "name": "Brockville"
+  },
+  {
+    "id": "495",
+    "name": "Brooklands"
+  },
+  {
+    "id": "1500",
+    "name": "Bruce Park"
+  },
+  {
+    "id": "1792",
+    "name": "Buchanan"
+  },
+  {
+    "id": "1432",
+    "name": "Buffalo"
+  },
+  {
+    "id": "215",
+    "name": "Burrows Central"
+  },
+  {
+    "id": "95",
+    "name": "Burrows-Keewatin"
+  },
+  {
+    "id": "920",
+    "name": "Canterbury Park"
+  },
+  {
+    "id": "79",
+    "name": "Centennial"
+  },
+  {
+    "id": "98",
+    "name": "Central Park"
+  },
+  {
+    "id": "2",
+    "name": "Central River Heights"
+  },
+  {
+    "id": "1172",
+    "name": "Central St. Boniface"
+  },
+  {
+    "id": "1058",
+    "name": "Chalmers"
+  },
+  {
+    "id": "209",
+    "name": "Chevrier"
+  },
+  {
+    "id": "11",
+    "name": "China Town"
+  },
+  {
+    "id": "1066",
+    "name": "Civic Centre"
+  },
+  {
+    "id": "137",
+    "name": "Cloutier Drive"
+  },
+  {
+    "id": "38",
+    "name": "Colony"
+  },
+  {
+    "id": "1402",
+    "name": "Crescent Park"
+  },
+  {
+    "id": "1476",
+    "name": "Crescentwood"
+  },
+  {
+    "id": "286",
+    "name": "Crestview"
+  },
+  {
+    "id": "1644",
+    "name": "Dakota Crossing"
+  },
+  {
+    "id": "36",
+    "name": "Daniel McIntyre"
+  },
+  {
+    "id": "194",
+    "name": "Deer Lodge"
+  },
+  {
+    "id": "99",
+    "name": "Dufferin"
+  },
+  {
+    "id": "214",
+    "name": "Dufferin Industrial"
+  },
+  {
+    "id": "1085",
+    "name": "Dufresne"
+  },
+  {
+    "id": "966",
+    "name": "Dugald"
+  },
+  {
+    "id": "807",
+    "name": "Eaglemere"
+  },
+  {
+    "id": "124",
+    "name": "Earl Grey"
+  },
+  {
+    "id": "1006",
+    "name": "East Elmwood"
+  },
+  {
+    "id": "19",
+    "name": "Ebby-Wentworth"
+  },
+  {
+    "id": "127",
+    "name": "Edgeland"
+  },
+  {
+    "id": "1546",
+    "name": "Elmhurst"
+  },
+  {
+    "id": "1242",
+    "name": "Elm Park"
+  },
+  {
+    "id": "76",
+    "name": "Eric Coy"
+  },
+  {
+    "id": "1070",
+    "name": "Exchange District"
+  },
+  {
+    "id": "226",
+    "name": "Fairfield Park"
+  },
+  {
+    "id": "166",
+    "name": "Fort Richmond"
+  },
+  {
+    "id": "1894",
+    "name": "Fraipont"
+  },
+  {
+    "id": "24",
+    "name": "Garden City"
+  },
+  {
+    "id": "87",
+    "name": "Glendale"
+  },
+  {
+    "id": "1020",
+    "name": "Glenelm"
+  },
+  {
+    "id": "1230",
+    "name": "Glenwood"
+  },
+  {
+    "id": "59",
+    "name": "Grant Park"
+  },
+  {
+    "id": "811",
+    "name": "Grassie"
+  },
+  {
+    "id": "880",
+    "name": "Griffin"
+  },
+  {
+    "id": "333",
+    "name": "Heritage Park"
+  },
+  {
+    "id": "132",
+    "name": "Holden"
+  },
+  {
+    "id": "217",
+    "name": "Inkster-Faraday"
+  },
+  {
+    "id": "573",
+    "name": "Inkster Gardens"
+  },
+  {
+    "id": "622",
+    "name": "Inkster Industrial Park"
+  },
+  {
+    "id": "1900",
+    "name": "Island Lakes"
+  },
+  {
+    "id": "31",
+    "name": "Jameswood"
+  },
+  {
+    "id": "150",
+    "name": "J. B. Mitchell"
+  },
+  {
+    "id": "142",
+    "name": "Jefferson"
+  },
+  {
+    "id": "206",
+    "name": "Kensington"
+  },
+  {
+    "id": "118",
+    "name": "Kern Park"
+  },
+  {
+    "id": "797",
+    "name": "Kil-Cona Park"
+  },
+  {
+    "id": "898",
+    "name": "Kildare-Redonda"
+  },
+  {
+    "id": "868",
+    "name": "Kildonan Crossing"
+  },
+  {
+    "id": "724",
+    "name": "Kildonan Drive"
+  },
+  {
+    "id": "694",
+    "name": "Kildonan Park"
+  },
+  {
+    "id": "429",
+    "name": "King Edward"
+  },
+  {
+    "id": "1356",
+    "name": "Kingston Crescent"
+  },
+  {
+    "id": "1560",
+    "name": "Kirkfield"
+  },
+  {
+    "id": "212",
+    "name": "La Barriere"
+  },
+  {
+    "id": "1277",
+    "name": "Lavalee"
+  },
+  {
+    "id": "180",
+    "name": "Legislature"
+  },
+  {
+    "id": "634",
+    "name": "Leila-McPhillips Triangle"
+  },
+  {
+    "id": "54",
+    "name": "Leila North"
+  },
+  {
+    "id": "135",
+    "name": "Linden Ridge"
+  },
+  {
+    "id": "47",
+    "name": "Linden Woods"
+  },
+  {
+    "id": "89",
+    "name": "Logan-C.P.R."
+  },
+  {
+    "id": "1320",
+    "name": "Lord Roberts"
+  },
+  {
+    "id": "65",
+    "name": "Lord Selkirk Park"
+  },
+  {
+    "id": "702",
+    "name": "Luxton"
+  },
+  {
+    "id": "1134",
+    "name": "Maginot"
+  },
+  {
+    "id": "596",
+    "name": "Mandalay West"
+  },
+  {
+    "id": "190",
+    "name": "Maple Grove Park"
+  },
+  {
+    "id": "55",
+    "name": "Margaret Park"
+  },
+  {
+    "id": "81",
+    "name": "Marlton"
+  },
+  {
+    "id": "115",
+    "name": "Mathers"
+  },
+  {
+    "id": "129",
+    "name": "Maybank"
+  },
+  {
+    "id": "768",
+    "name": "McLeod Industrial"
+  },
+  {
+    "id": "1344",
+    "name": "McMillan"
+  },
+  {
+    "id": "204",
+    "name": "Meadowood"
+  },
+  {
+    "id": "850",
+    "name": "Meadows"
+  },
+  {
+    "id": "158",
+    "name": "Melrose"
+  },
+  {
+    "id": "221",
+    "name": "Minnetonka"
+  },
+  {
+    "id": "121",
+    "name": "Minto"
+  },
+  {
+    "id": "960",
+    "name": "Mission Gardens"
+  },
+  {
+    "id": "1101",
+    "name": "Mission Industrial"
+  },
+  {
+    "id": "7",
+    "name": "Montcalm"
+  },
+  {
+    "id": "870",
+    "name": "Munroe East"
+  },
+  {
+    "id": "722",
+    "name": "Munroe West"
+  },
+  {
+    "id": "114",
+    "name": "Murray Industrial Park"
+  },
+  {
+    "id": "636",
+    "name": "Mynarski"
+  },
+  {
+    "id": "1207",
+    "name": "Niakwa Park"
+  },
+  {
+    "id": "1272",
+    "name": "Niakwa Place"
+  },
+  {
+    "id": "123",
+    "name": "Norberry"
+  },
+  {
+    "id": "120",
+    "name": "Normand Park"
+  },
+  {
+    "id": "524",
+    "name": "North Inkster Industrial"
+  },
+  {
+    "id": "1022",
+    "name": "North Point Douglas"
+  },
+  {
+    "id": "220",
+    "name": "North River Heights"
+  },
+  {
+    "id": "1078",
+    "name": "North St. Boniface"
+  },
+  {
+    "id": "801",
+    "name": "North Transcona Yards"
+  },
+  {
+    "id": "133",
+    "name": "Norwood East"
+  },
+  {
+    "id": "1213",
+    "name": "Norwood West"
+  },
+  {
+    "id": "520",
+    "name": "Oak Point Highway"
+  },
+  {
+    "id": "1498",
+    "name": "Old Tuxedo"
+  },
+  {
+    "id": "437",
+    "name": "Omand's Creek Industrial"
+  },
+  {
+    "id": "143",
+    "name": "Pacific Industrial"
+  },
+  {
+    "id": "1752",
+    "name": "Parc La Salle"
+  },
+  {
+    "id": "178",
+    "name": "Parker"
+  },
+  {
+    "id": "856",
+    "name": "Peguis"
+  },
+  {
+    "id": "1450",
+    "name": "Pembina Strip"
+  },
+  {
+    "id": "1652",
+    "name": "Perrault"
+  },
+  {
+    "id": "1348",
+    "name": "Point Road"
+  },
+  {
+    "id": "97",
+    "name": "Polo Park"
+  },
+  {
+    "id": "179",
+    "name": "Portage-Ellice"
+  },
+  {
+    "id": "1046",
+    "name": "Portage & Main"
+  },
+  {
+    "id": "1727",
+    "name": "Prairie Pointe"
+  },
+  {
+    "id": "1389",
+    "name": "Pulberry"
+  },
+  {
+    "id": "882",
+    "name": "Radisson"
+  },
+  {
+    "id": "964",
+    "name": "Regent"
+  },
+  {
+    "id": "1750",
+    "name": "Richmond Lakes"
+  },
+  {
+    "id": "28",
+    "name": "Richmond West"
+  },
+  {
+    "id": "1568",
+    "name": "Ridgedale"
+  },
+  {
+    "id": "96",
+    "name": "Ridgewood South"
+  },
+  {
+    "id": "666",
+    "name": "Riverbend"
+  },
+  {
+    "id": "740",
+    "name": "River East"
+  },
+  {
+    "id": "728",
+    "name": "Rivergrove"
+  },
+  {
+    "id": "1215",
+    "name": "River-Osborne"
+  },
+  {
+    "id": "174",
+    "name": "River Park South"
+  },
+  {
+    "id": "1288",
+    "name": "Riverview"
+  },
+  {
+    "id": "218",
+    "name": "River West Park"
+  },
+  {
+    "id": "187",
+    "name": "Robertson"
+  },
+  {
+    "id": "1573",
+    "name": "Roblin Park"
+  },
+  {
+    "id": "205",
+    "name": "Rockwood"
+  },
+  {
+    "id": "1342",
+    "name": "Roslyn"
+  },
+  {
+    "id": "676",
+    "name": "Rosser-Old Kildonan"
+  },
+  {
+    "id": "761",
+    "name": "Rossmere-A"
+  },
+  {
+    "id": "759",
+    "name": "Rossmere-B"
+  },
+  {
+    "id": "1640",
+    "name": "Royalwood"
+  },
+  {
+    "id": "1198",
+    "name": "Sage Creek"
+  },
+  {
+    "id": "110",
+    "name": "Sargent Park"
+  },
+  {
+    "id": "1794",
+    "name": "Saskatchewan North"
+  },
+  {
+    "id": "696",
+    "name": "Seven Oaks"
+  },
+  {
+    "id": "21",
+    "name": "Shaughnessy Park"
+  },
+  {
+    "id": "63",
+    "name": "Silver Heights"
+  },
+  {
+    "id": "1492",
+    "name": "Sir John Franklin"
+  },
+  {
+    "id": "1566",
+    "name": "Southboine"
+  },
+  {
+    "id": "1194",
+    "name": "Southdale"
+  },
+  {
+    "id": "1196",
+    "name": "Southland Park"
+  },
+  {
+    "id": "1062",
+    "name": "South Point Douglas"
+  },
+  {
+    "id": "1726",
+    "name": "South Pointe"
+  },
+  {
+    "id": "88",
+    "name": "South Portage"
+  },
+  {
+    "id": "58",
+    "name": "South River Heights"
+  },
+  {
+    "id": "155",
+    "name": "South Tuxedo"
+  },
+  {
+    "id": "197",
+    "name": "Spence"
+  },
+  {
+    "id": "753",
+    "name": "Springfield North"
+  },
+  {
+    "id": "799",
+    "name": "Springfield South"
+  },
+  {
+    "id": "1831",
+    "name": "St. Boniface Industrial Park"
+  },
+  {
+    "id": "176",
+    "name": "St. George"
+  },
+  {
+    "id": "391",
+    "name": "St. James Industrial"
+  },
+  {
+    "id": "201",
+    "name": "St. John's"
+  },
+  {
+    "id": "1024",
+    "name": "St. John's Park"
+  },
+  {
+    "id": "199",
+    "name": "St. Matthews"
+  },
+  {
+    "id": "1743",
+    "name": "St. Norbert"
+  },
+  {
+    "id": "1136",
+    "name": "Stock Yards"
+  },
+  {
+    "id": "327",
+    "name": "Sturgeon Creek"
+  },
+  {
+    "id": "161",
+    "name": "St. Vital Centre"
+  },
+  {
+    "id": "1670",
+    "name": "St. Vital Perimeter South"
+  },
+  {
+    "id": "1126",
+    "name": "Symington Yards"
+  },
+  {
+    "id": "1012",
+    "name": "Talbot-Grey"
+  },
+  {
+    "id": "136",
+    "name": "Templeton-Sinclair"
+  },
+  {
+    "id": "1074",
+    "name": "The Forks"
+  },
+  {
+    "id": "630",
+    "name": "The Maples"
+  },
+  {
+    "id": "1192",
+    "name": "The Mint"
+  },
+  {
+    "id": "1080",
+    "name": "Tissot"
+  },
+  {
+    "id": "906",
+    "name": "Transcona North"
+  },
+  {
+    "id": "1830",
+    "name": "Transcona South"
+  },
+  {
+    "id": "922",
+    "name": "Transcona Yards"
+  },
+  {
+    "id": "1654",
+    "name": "Trappistes"
+  },
+  {
+    "id": "170",
+    "name": "Turnbull Drive"
+  },
+  {
+    "id": "62",
+    "name": "Tuxedo"
+  },
+  {
+    "id": "152",
+    "name": "Tuxedo Industrial"
+  },
+  {
+    "id": "528",
+    "name": "Tyndall Park"
+  },
+  {
+    "id": "986",
+    "name": "Tyne-Tees"
+  },
+  {
+    "id": "104",
+    "name": "University"
+  },
+  {
+    "id": "734",
+    "name": "Valhalla"
+  },
+  {
+    "id": "766",
+    "name": "Valley Gardens"
+  },
+  {
+    "id": "130",
+    "name": "Varennes"
+  },
+  {
+    "id": "27",
+    "name": "Varsity View"
+  },
+  {
+    "id": "1552",
+    "name": "Vialoux"
+  },
+  {
+    "id": "1372",
+    "name": "Victoria Crescent"
+  },
+  {
+    "id": "160",
+    "name": "Victoria West"
+  },
+  {
+    "id": "17",
+    "name": "Vista"
+  },
+  {
+    "id": "37",
+    "name": "Waverley Heights"
+  },
+  {
+    "id": "1720",
+    "name": "Waverley West B"
+  },
+  {
+    "id": "1482",
+    "name": "Wellington Crescent"
+  },
+  {
+    "id": "168",
+    "name": "West Alexander"
+  },
+  {
+    "id": "41",
+    "name": "West Broadway"
+  },
+  {
+    "id": "1589",
+    "name": "Westdale"
+  },
+  {
+    "id": "139",
+    "name": "West Fort Garry Industrial"
+  },
+  {
+    "id": "662",
+    "name": "West Kildonan Industrial"
+  },
+  {
+    "id": "497",
+    "name": "Weston"
+  },
+  {
+    "id": "25",
+    "name": "Weston Shops"
+  },
+  {
+    "id": "29",
+    "name": "West Perimeter South"
+  },
+  {
+    "id": "1490",
+    "name": "West Wolseley"
+  },
+  {
+    "id": "1562",
+    "name": "Westwood"
+  },
+  {
+    "id": "30",
+    "name": "Whyte Ridge"
+  },
+  {
+    "id": "1364",
+    "name": "Wildwood"
+  },
+  {
+    "id": "93",
+    "name": "Wilkes South"
+  },
+  {
+    "id": "83",
+    "name": "William Whyte"
+  },
+  {
+    "id": "131",
+    "name": "Windsor Park"
+  },
+  {
+    "id": "1484",
+    "name": "Wolseley"
+  },
+  {
+    "id": "45",
+    "name": "Woodhaven"
+  },
+  {
+    "id": "43",
+    "name": "Worthington"
+  }
+]

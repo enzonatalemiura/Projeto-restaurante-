@@ -10,11 +10,29 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as RestaurantsRouteImport } from './routes/restaurants'
+import { Route as ApiLocationNameRouteImport } from './routes/api.location-name'
+import { Route as ApiLocationSearchRouteImport } from './routes/api.location-search'
 import { Route as RSlugRouteImport } from './routes/r.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RestaurantsRoute = RestaurantsRouteImport.update({
+  id: '/restaurants',
+  path: '/restaurants',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiLocationNameRoute = ApiLocationNameRouteImport.update({
+  id: '/api/location-name',
+  path: '/api/location-name',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiLocationSearchRoute = ApiLocationSearchRouteImport.update({
+  id: '/api/location-search',
+  path: '/api/location-search',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RSlugRoute = RSlugRouteImport.update({
@@ -25,27 +43,55 @@ const RSlugRoute = RSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/restaurants': typeof RestaurantsRoute
+  '/api/location-name': typeof ApiLocationNameRoute
+  '/api/location-search': typeof ApiLocationSearchRoute
   '/r/$slug': typeof RSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/restaurants': typeof RestaurantsRoute
+  '/api/location-name': typeof ApiLocationNameRoute
+  '/api/location-search': typeof ApiLocationSearchRoute
   '/r/$slug': typeof RSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/restaurants': typeof RestaurantsRoute
+  '/api/location-name': typeof ApiLocationNameRoute
+  '/api/location-search': typeof ApiLocationSearchRoute
   '/r/$slug': typeof RSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/r/$slug'
+  fullPaths:
+    | '/'
+    | '/restaurants'
+    | '/api/location-name'
+    | '/api/location-search'
+    | '/r/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/r/$slug'
-  id: '__root__' | '/' | '/r/$slug'
+  to:
+    | '/'
+    | '/restaurants'
+    | '/api/location-name'
+    | '/api/location-search'
+    | '/r/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/restaurants'
+    | '/api/location-name'
+    | '/api/location-search'
+    | '/r/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  RestaurantsRoute: typeof RestaurantsRoute
+  ApiLocationNameRoute: typeof ApiLocationNameRoute
+  ApiLocationSearchRoute: typeof ApiLocationSearchRoute
   RSlugRoute: typeof RSlugRoute
 }
 
@@ -56,6 +102,27 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/restaurants': {
+      id: '/restaurants'
+      path: '/restaurants'
+      fullPath: '/restaurants'
+      preLoaderRoute: typeof RestaurantsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/location-name': {
+      id: '/api/location-name'
+      path: '/api/location-name'
+      fullPath: '/api/location-name'
+      preLoaderRoute: typeof ApiLocationNameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/location-search': {
+      id: '/api/location-search'
+      path: '/api/location-search'
+      fullPath: '/api/location-search'
+      preLoaderRoute: typeof ApiLocationSearchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/r/$slug': {
@@ -70,6 +137,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  RestaurantsRoute: RestaurantsRoute,
+  ApiLocationNameRoute: ApiLocationNameRoute,
+  ApiLocationSearchRoute: ApiLocationSearchRoute,
   RSlugRoute: RSlugRoute,
 }
 export const routeTree = rootRouteImport

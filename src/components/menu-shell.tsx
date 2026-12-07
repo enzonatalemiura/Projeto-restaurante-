@@ -1,11 +1,40 @@
-import { Link } from '@tanstack/react-router';
-import { ArrowUpRight, Utensils, MapPin } from 'lucide-react';
-import type { ReactNode } from 'react';
-import type { Restaurant } from '@/lib/menu-data';
+import { useEffect, useRef, type ReactNode } from "react";
 
-export function MenuShell({ children }: { children: ReactNode }) {
-  return <><header className="site-header"><div className="site-width flex h-full items-center justify-between"><Link to="/" className="brand" aria-label="à mesa — restaurantes"><Utensils className="brand-icon" strokeWidth={1.3} />à mesa<span className="text-primary">.</span></Link><span className="hidden text-xs text-muted-foreground sm:block">O sabor de uma boa escolha.</span><Utensils className="size-4 text-muted-foreground sm:hidden" strokeWidth={1.5}/></div></header>{children}<footer className="site-width mt-16 flex flex-wrap items-center justify-between gap-4 border-t py-7"><span className="font-display text-lg text-primary">à mesa.</span><p className="text-xs text-muted-foreground">Restaurantes, pratos e preços de demonstração.</p><span className="text-xs text-muted-foreground">Feito para saborear.</span></footer></>;
-}
-export function RestaurantCard({ restaurant }: { restaurant: Restaurant }) {
-  return <Link to="/r/$slug" params={{ slug: restaurant.slug }} className="restaurant-card group" aria-label={`Ver cardápio do ${restaurant.name}`}><div className="overflow-hidden"><img className="restaurant-photo" src={restaurant.image} alt={restaurant.name === 'Nori' ? 'Sushis frescos do Nori' : `Ambiente do ${restaurant.name}`} loading="lazy" /></div><div className="p-5"><span className="category-label">{restaurant.cuisine}</span><div className="mb-2 mt-3 flex items-center justify-between gap-2"><h3 className="restaurant-name">{restaurant.name}</h3><ArrowUpRight className="size-5 text-primary" strokeWidth={1.5}/></div><p className="min-h-12 text-[13px] leading-6 text-muted-foreground">{restaurant.description}</p><div className="mt-5 flex items-center justify-between border-t pt-4"><span className="flex items-center gap-1.5 text-[11px] text-muted-foreground"><MapPin className="size-3.5" />{restaurant.location}</span><span className="text-xs font-medium text-primary">Ver cardápio</span></div></div></Link>;
+export function MenuShell({ children, variant }: { children: ReactNode; variant?: "red" }) {
+  const shell = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    const resize = () =>
+      shell.current?.style.setProperty(
+        "--app-height",
+        `${viewport?.height ?? window.innerHeight}px`,
+      );
+    resize();
+    viewport?.addEventListener("resize", resize);
+    window.addEventListener("resize", resize);
+    return () => {
+      viewport?.removeEventListener("resize", resize);
+      window.removeEventListener("resize", resize);
+    };
+  }, []);
+  return (
+    <div className={`app-shell${variant === "red" ? " menu-home" : ""}`} ref={shell}>
+      {variant === "red" && (
+        <div className="menu-hardware" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+          <span />
+        </div>
+      )}
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      <div className="site-header" aria-hidden="true" />
+      {children}
+      <footer className="site-footer" aria-hidden={variant === "red" ? true : undefined}>
+        {variant !== "red" && <span>Made for your appetite.</span>}
+      </footer>
+    </div>
+  );
 }
