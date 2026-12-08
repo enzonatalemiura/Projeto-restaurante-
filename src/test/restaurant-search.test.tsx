@@ -8,7 +8,7 @@ describe("Restaurant autocomplete", () => {
     render(<RestaurantSearch onSelect={vi.fn()} />);
     const input = screen.getByRole("combobox");
     fireEvent.focus(input);
-    expect(screen.getAllByRole("option")).toHaveLength(3);
+    expect(screen.getAllByRole("option")).toHaveLength(restaurants.length);
     for (const value of ["c", "ca", "CAFE", "café a"]) {
       fireEvent.change(input, { target: { value } });
       expect(screen.getAllByRole("option")).toHaveLength(1);
@@ -41,7 +41,7 @@ describe("Restaurant autocomplete", () => {
     fireEvent.keyDown(input, { key: "Enter" });
     expect(select).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "Clear search" }));
-    expect(screen.getAllByRole("option")).toHaveLength(3);
+    expect(screen.getAllByRole("option")).toHaveLength(restaurants.length);
     fireEvent.click(screen.getByRole("option", { name: /Nori/ }));
     expect(select).toHaveBeenCalledWith(restaurants[2]);
   });

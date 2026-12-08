@@ -137,7 +137,7 @@ describe("Explore all restaurants", () => {
     const list = screen.getByRole("navigation", { name: "All restaurants" });
     expect(screen.queryByText("3 restaurants")).not.toBeInTheDocument();
     fireEvent.change(area, { target: { value: "winnipeg" } });
-    expect(within(list).getAllByRole("link")).toHaveLength(3);
+    expect(within(list).getAllByRole("link")).toHaveLength(restaurants.length);
     fireEvent.change(area, { target: { value: "ottawa" } });
     expect(within(list).getAllByRole("link")).toHaveLength(1);
     expect(within(list).getByRole("link", { name: "View Nori menu" })).toBeVisible();
@@ -166,7 +166,7 @@ describe("Explore all restaurants", () => {
     expect(
       screen.queryByText("Location found. Showing restaurants near your device."),
     ).not.toBeInTheDocument();
-    expect(within(list).getAllByRole("link")).toHaveLength(3);
+    expect(within(list).getAllByRole("link")).toHaveLength(restaurants.length);
     fireEvent.change(area, { target: { value: "Ottawa Avenue" } });
     expect(area).toHaveAttribute("placeholder", "Street or neighborhood in Winnipeg…");
     expect(screen.getByRole("button", { name: "Near me" })).toHaveAttribute(

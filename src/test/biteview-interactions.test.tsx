@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { RestaurantMenu } from "@/components/restaurant-menu";
 import { restaurants } from "@/lib/menu-data";
@@ -9,17 +9,14 @@ vi.mock("@tanstack/react-router", () => ({
 }));
 afterEach(cleanup);
 beforeEach(() => localStorage.clear());
-const next = () => fireEvent.click(screen.getByRole("button", { name: "Next dish" }));
 describe("BiteView browsing", () => {
   it("saves dishes across visits and filters saved dishes", () => {
     const first = render(<RestaurantMenu restaurant={restaurants[0]!} />);
-    next();
     fireEvent.click(screen.getByRole("button", { name: "Save Seasonal salad" }));
     first.unmount();
     render(<RestaurantMenu restaurant={restaurants[0]!} />);
     fireEvent.click(screen.getByRole("button", { name: "Saved dishes" }));
     expect(screen.getByRole("heading", { name: "Seasonal salad" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Next dish" })).toBeDisabled();
     fireEvent.click(screen.getByRole("button", { name: "Unsave Seasonal salad" }));
     expect(screen.getByText("No saved dishes found")).toBeInTheDocument();
   });
@@ -29,41 +26,53 @@ describe("BiteView browsing", () => {
       target: { value: "SALMON" },
     });
     expect(screen.getByRole("heading", { name: "House salmon" })).toBeInTheDocument();
-    fireEvent.change(screen.getByRole("combobox", { name: "Dish category" }), {
-      target: { value: "Drinks" },
-    });
+    fireEvent.click(screen.getByRole("button", { name: "Drinks" }));
     expect(screen.getByText("No dishes found")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Reset filters" }));
     expect(screen.getByRole("heading", { name: "Fresh avocado" })).toBeInTheDocument();
   });
   it("opens details without offering a fake 3D model", () => {
     render(<RestaurantMenu restaurant={restaurants[0]!} />);
-    next();
     fireEvent.click(screen.getByRole("button", { name: "View details of Seasonal salad" }));
     expect(screen.getByRole("dialog")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "3D view" })).not.toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Seasonal salad" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Details" }));
-    expect(screen.getByText(/Mixed greens, carrot/)).toBeInTheDocument();
+    expect(
+      within(screen.getByRole("dialog")).getByText(
+        "Fresh greens, seasonal vegetables and house dressing.",
+      ),
+    ).toBeVisible();
+    const nutrition = screen.getByText("Nutrition per serving");
+    expect(nutrition.parentElement).not.toHaveAttribute("open");
+    fireEvent.click(nutrition);
+    expect(nutrition.parentElement).toHaveAttribute("open");
+    expect(screen.getByText("Protein").parentElement).toHaveTextContent("4 g");
+    expect(screen.getByText("Allergen information unavailable.")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
-  it("reaches every dish through pagination and resets when filtering", () => {
+  it("shows every category and filters its dish list", () => {
     render(<RestaurantMenu restaurant={restaurants[0]!} />);
-    expect(screen.getByRole("button", { name: "Previous dish" })).toBeDisabled();
     for (const dish of restaurants[0]!.dishes) {
       expect(screen.getByRole("heading", { name: dish.name })).toBeInTheDocument();
-      if (dish !== restaurants[0]!.dishes.at(-1)) next();
     }
-    expect(screen.getByRole("button", { name: "Next dish" })).toBeDisabled();
-    fireEvent.change(screen.getByRole("combobox", { name: "Dish category" }), {
-      target: { value: "Starters" },
-    });
-    expect(screen.getByRole("heading", { name: "Fresh avocado" })).toBeInTheDocument();
-  });
-  it("shows the canonical menu URL with its QR code", () => {
-    render(<RestaurantMenu restaurant={restaurants[0]!} />);
-    fireEvent.click(screen.getByRole("button", { name: "Open menu QR code" }));
-    expect(screen.getByText(`${window.location.origin}/r/cafe-aurora`)).toBeInTheDocument();
-    expect(screen.getByRole("dialog").querySelector("svg")).toBeInTheDocument();
+    for (const [label, category] of [
+      ["Starters", "Starters"],
+      ["Main courses", "Mains"],
+      ["Desserts", "Desserts"],
+      ["Drinks", "Drinks"],
+    ] as const) {
+      const button = screen.getByRole("button", { name: label });
+      fireEvent.click(button);
+      expect(button).toHaveAttribute("aria-pressed", "true");
+      for (const dish of restaurants[0]!.dishes) {
+        expect(Boolean(screen.queryByRole("heading", { name: dish.name }))).toBe(
+          dish.category === category,
+        );
+      }
+    }
+    fireEvent.click(screen.getByRole("button", { name: "Full menu" }));
+    expect(screen.getAllByRole("article")).toHaveLength(restaurants[0]!.dishes.length);
   });
 });

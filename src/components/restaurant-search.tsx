@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { ArrowUpRight, Search, X } from "lucide-react";
 import { searchRestaurants, type Restaurant } from "@/lib/menu-data";
 
@@ -9,6 +9,13 @@ export function RestaurantSearch({ onSelect }: { onSelect: (restaurant: Restaura
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const results = searchRestaurants(query);
+
+  useEffect(() => {
+    if (open && active >= 0) {
+      document.getElementById(`${id}-${active}`)?.scrollIntoView?.({ block: "nearest" });
+    }
+  }, [active, id, open]);
+
   function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
     if (event.key === "Escape") {
       setOpen(false);

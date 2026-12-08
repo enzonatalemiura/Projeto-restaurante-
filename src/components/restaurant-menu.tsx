@@ -1,37 +1,25 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  ArrowUpRight,
-  Box,
-  ChevronLeft,
-  ChevronRight,
-  QrCode,
-  Search,
-  SearchX,
-  Download,
-  Heart,
-} from "lucide-react";
-import { QRCodeSVG } from "qrcode.react";
+import { ArrowLeft, Box, Search, SearchX, Heart } from "lucide-react";
 import { MenuShell } from "@/components/menu-shell";
 import { DishDetail } from "@/components/dish-detail";
-import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { categories, filterDishes, formatPrice, type Dish, type Restaurant } from "@/lib/menu-data";
+import {
+  categories,
+  filterDishes,
+  formatPrice,
+  type Dish,
+  type Restaurant,
+} from "@/lib/menu-data";
 
 export function RestaurantMenu({ restaurant }: { restaurant: Restaurant }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
   const [favorites, setFavorites] = useState<string[]>([]);
   const [onlyFavorites, setOnlyFavorites] = useState(false);
-  const [page, setPage] = useState(0);
   const [selection, setSelection] = useState<{ dish: Dish; start3d: boolean } | null>(null);
-  const [qrOpen, setQrOpen] = useState(false);
-  const [origin, setOrigin] = useState("");
-  const qr = useRef<HTMLDivElement>(null);
   const storageKey = `biteview:favorites:v1:${restaurant.slug}`;
   useEffect(() => {
-    setOrigin(window.location.origin);
     try {
       const saved: unknown = JSON.parse(localStorage.getItem(storageKey) || "[]");
       if (Array.isArray(saved))
@@ -54,169 +42,139 @@ export function RestaurantMenu({ restaurant }: { restaurant: Restaurant }) {
   const filtered = filterDishes(restaurant.dishes, query, category).filter(
     (d) => !onlyFavorites || favorites.includes(d.id),
   );
-  const currentPage = Math.min(page, Math.max(0, filtered.length - 1));
-  const dish = filtered[currentPage];
-  const url = `${origin}/r/${restaurant.slug}`;
-  function downloadQR() {
-    const svg = qr.current?.querySelector("svg");
-    if (!svg) return;
-    const objectUrl = URL.createObjectURL(
-      new Blob([new XMLSerializer().serializeToString(svg)], { type: "image/svg+xml" }),
-    );
-    const link = document.createElement("a");
-    link.href = objectUrl;
-    link.download = `biteview-${restaurant.slug}.svg`;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
-  }
+  const results = useRef<HTMLDivElement>(null);
   return (
     <MenuShell>
-      <main id="main" className="menu-screen">
-        <div className="menu-topbar">
-          <Link to="/" className="text-link">
-            <ArrowLeft size={16} />
-            Restaurants
-          </Link>
-          <button
-            className="icon-button"
-            onClick={() => setQrOpen(true)}
-            aria-label="Open menu QR code"
+      <main id="main" className="restaurant-menu">
+        <div className="restaurant-menu-topbar">
+          <Link
+            to="/restaurants"
+            className="directory-back"
+            preload="intent"
+            aria-label="Back to restaurants"
           >
-            <QrCode size={20} />
-          </button>
+            <ArrowLeft size={18} aria-hidden="true" />
+          </Link>
         </div>
-        <div className="menu-heading">
-          <div>
-            <span className="eyebrow">{restaurant.cuisine}</span>
-            <h1>{restaurant.name}</h1>
-          </div>
-          <span className="menu-location">{restaurant.location}</span>
-        </div>
-        <div className="menu-controls">
+        <header className="restaurant-menu-heading">
+          <span className="eyebrow">{restaurant.cuisine}</span>
+          <h1>{restaurant.name}</h1>
+          <p>{restaurant.location}</p>
+        </header>
+        <div className="restaurant-menu-tools">
           <div className="menu-search">
             <Search size={17} />
             <input
               aria-label="Search dishes"
-              placeholder="Search dishes…"
+              placeholder="Search this menu…"
               value={query}
-              onChange={(event) => {
-                setQuery(event.target.value);
-                setPage(0);
-              }}
+              onChange={(event) => setQuery(event.target.value)}
             />
           </div>
-          <select
-            aria-label="Dish category"
-            value={category}
-            onChange={(event) => {
-              setCategory(event.target.value);
-              setPage(0);
-            }}
-          >
-            {["All", ...categories].map((c) => (
-              <option key={c} value={c}>
-                {c === "All" ? "All dishes" : c}
-              </option>
-            ))}
-          </select>
           <button
-            className="icon-button saved-filter"
+            className="menu-saved-button"
             aria-label="Saved dishes"
             aria-pressed={onlyFavorites}
-            onClick={() => {
-              setOnlyFavorites((v) => !v);
-              setPage(0);
-            }}
+            onClick={() => setOnlyFavorites((value) => !value)}
           >
-            <Heart size={18} fill={onlyFavorites ? "currentColor" : "none"} />
+            <Heart size={16} fill={onlyFavorites ? "currentColor" : "none"} />
+            Saved
           </button>
         </div>
-        {dish ? (
-          <article className="dish-stage" key={dish.id}>
-            <div className="dish-image-wrap">
-              <button
-                className="dish-image-button"
-                aria-label={`View details of ${dish.name}`}
-                onClick={() => setSelection({ dish, start3d: false })}
-              >
-                <img src={dish.image} alt={dish.name} className="dish-photo" />
-              </button>
-              <button
-                className="favorite-button icon-button"
-                aria-label={`${favorites.includes(dish.id) ? "Unsave" : "Save"} ${dish.name}`}
-                aria-pressed={favorites.includes(dish.id)}
-                onClick={() => toggleFavorite(dish.id)}
-              >
-                <Heart size={19} fill={favorites.includes(dish.id) ? "currentColor" : "none"} />
-              </button>
-              {dish.modelGlb && (
-                <span className="model-badge">
-                  <Box size={13} />
-                  3D available
-                </span>
-              )}
-            </div>
-            <div className="dish-summary">
-              <span className="eyebrow">{dish.category}</span>
-              <div className="dish-title">
-                <h2>{dish.name}</h2>
-                <strong>{formatPrice(dish.price)}</strong>
-              </div>
-              <p>{dish.description}</p>
-              <button
-                className="dish-action"
-                onClick={() => setSelection({ dish, start3d: !!dish.modelGlb })}
-              >
-                {dish.modelGlb ? (
-                  <>
-                    <Box size={16} />
-                    Explore in 3D
-                  </>
-                ) : (
-                  <>
-                    Ingredients & details <ArrowUpRight size={16} />
-                  </>
-                )}
-              </button>
-            </div>
-          </article>
-        ) : (
-          <div className="empty-state">
-            <SearchX size={28} />
-            <h2>{onlyFavorites ? "No saved dishes found" : "No dishes found"}</h2>
-            <p>Try another search or category.</p>
-            <Button
-              variant="subtle"
-              onClick={() => {
-                setQuery("");
-                setCategory("All");
-                setOnlyFavorites(false);
-                setPage(0);
+        <div className="menu-categories" role="group" aria-label="Dish category">
+          {(["All", ...categories] as const).map((value) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={category === value}
+              onClick={(event) => {
+                setCategory(value);
+                results.current?.scrollTo?.({ top: 0 });
+                event.currentTarget.scrollIntoView?.({ block: "nearest", inline: "nearest" });
               }}
             >
-              Reset filters
-            </Button>
-          </div>
-        )}
-        <nav className="dish-pagination" aria-label="Browse dishes">
-          <button
-            className="icon-button"
-            aria-label="Previous dish"
-            disabled={currentPage === 0}
-            onClick={() => setPage(currentPage - 1)}
-          >
-            <ChevronLeft size={20} />
-          </button>
-          <span role="status">{dish ? `${currentPage + 1} / ${filtered.length}` : "0 dishes"}</span>
-          <button
-            className="icon-button"
-            aria-label="Next dish"
-            disabled={currentPage >= filtered.length - 1}
-            onClick={() => setPage(currentPage + 1)}
-          >
-            <ChevronRight size={20} />
-          </button>
-        </nav>
+              {value === "All" ? "Full menu" : value === "Mains" ? "Main courses" : value}
+            </button>
+          ))}
+        </div>
+        <div className="menu-results" ref={results}>
+          <span className="sr-only" role="status">
+            {filtered.length} {filtered.length === 1 ? "dish" : "dishes"}
+          </span>
+          {filtered.length ? (
+            categories.map((section) => {
+              const dishes = filtered.filter((dish) => dish.category === section);
+              if (!dishes.length) return null;
+              return (
+                <section
+                  className="menu-section"
+                  key={section}
+                  aria-labelledby={`section-${section}`}
+                >
+                  <h2 id={`section-${section}`}>
+                    {section === "Mains" ? "Main courses" : section}
+                  </h2>
+                  <div className="menu-dish-list">
+                    {dishes.map((dish) => (
+                      <article className="menu-dish" key={dish.id}>
+                        <button
+                          className="menu-dish-details"
+                          aria-label={`View details of ${dish.name}`}
+                          onClick={() => setSelection({ dish, start3d: false })}
+                        >
+                          <img src={dish.image} alt="" loading="lazy" />
+                          <span className="menu-dish-copy">
+                            <h3>{dish.name}</h3>
+                            <span className="menu-dish-description">{dish.description}</span>
+                            <strong>{formatPrice(dish.price)}</strong>
+                          </span>
+                        </button>
+                        <div className="menu-dish-actions">
+                          <button
+                            className="icon-button"
+                            aria-label={`${favorites.includes(dish.id) ? "Unsave" : "Save"} ${dish.name}`}
+                            aria-pressed={favorites.includes(dish.id)}
+                            onClick={() => toggleFavorite(dish.id)}
+                          >
+                            <Heart
+                              size={17}
+                              fill={favorites.includes(dish.id) ? "currentColor" : "none"}
+                            />
+                          </button>
+                          {dish.modelGlb && (
+                            <button
+                              className="menu-dish-3d"
+                              aria-label={`Explore ${dish.name} in 3D`}
+                              onClick={() => setSelection({ dish, start3d: true })}
+                            >
+                              <Box size={14} /> 3D
+                            </button>
+                          )}
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              );
+            })
+          ) : (
+            <div className="empty-state">
+              <SearchX size={28} />
+              <h2>{onlyFavorites ? "No saved dishes found" : "No dishes found"}</h2>
+              <p>Try another search or category.</p>
+              <Button
+                variant="subtle"
+                onClick={() => {
+                  setQuery("");
+                  setCategory("All");
+                  setOnlyFavorites(false);
+                }}
+              >
+                Reset filters
+              </Button>
+            </div>
+          )}
+        </div>
       </main>
       {selection && (
         <DishDetail
@@ -227,20 +185,6 @@ export function RestaurantMenu({ restaurant }: { restaurant: Restaurant }) {
           onClose={() => setSelection(null)}
         />
       )}
-      <Dialog open={qrOpen} onOpenChange={setQrOpen}>
-        <DialogContent className="qr-dialog">
-          <DialogTitle>{restaurant.name}</DialogTitle>
-          <DialogDescription>Scan to explore this menu.</DialogDescription>
-          <div className="qr-code" ref={qr}>
-            {origin && <QRCodeSVG value={url} size={200} level="M" />}
-          </div>
-          <p className="qr-url">{url}</p>
-          <Button onClick={downloadQR}>
-            <Download />
-            Download QR code
-          </Button>
-        </DialogContent>
-      </Dialog>
     </MenuShell>
   );
 }

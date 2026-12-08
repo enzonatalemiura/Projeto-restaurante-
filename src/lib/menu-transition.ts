@@ -8,6 +8,13 @@ export function getMenuTransition(
   const next = to.replace(/\/$/, "") || "/";
   if (previous === "/" && next === "/restaurants") return "menu-open";
   if (previous === "/restaurants" && next === "/") return "menu-close";
+  const isRestaurantMenu = /^\/r\/[^/]+$/;
+  if ((previous === "/" || previous === "/restaurants") && isRestaurantMenu.test(next)) {
+    return "menu-open";
+  }
+  if (isRestaurantMenu.test(previous) && (next === "/" || next === "/restaurants")) {
+    return "menu-close";
+  }
   return false;
 }
 
